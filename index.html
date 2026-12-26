@@ -30,25 +30,68 @@ nav button.on{background:#ffb347}
 @keyframes star{from{transform:scale(0) rotate(-180deg)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 body{padding-top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+#intro{position:fixed;inset:0;z-index:10;overflow:hidden;text-align:center;background:radial-gradient(circle,#3a1d6e,#07040f 78%);color:#fff}
+#intro .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.studio{animation:leave .6s 3.4s forwards}
+.ring{position:absolute;width:260px;height:260px;border-radius:50%;border:3px solid #ff5fa2;opacity:0;animation:ring 1.6s .2s ease-out}
+.ring.r2{border-color:#7ad7ff;animation-delay:.6s}
+.studio .logo{font-size:72px;animation:logoIn 1s cubic-bezier(.2,1.7,.4,1) backwards}
+.studio small{letter-spacing:6px;color:#c9b8f0;margin:14px 0 8px;animation:up .6s .6s backwards}
+.studio h1{font:900 34px/1.2 system-ui,sans-serif;letter-spacing:2px}
+.studio h1 span{display:inline-block;animation:drop .6s cubic-bezier(.2,1.8,.4,1) backwards;text-shadow:0 4px 0 #0006}
+.studio .bar{width:200px;height:5px;margin-top:22px;border-radius:5px;background:linear-gradient(90deg,#ffb347,#ff5fa2,#7ad7ff);transform-origin:left;animation:grow 1.6s 1.6s backwards}
+.menu{animation:up .7s 3.8s backwards}
+.menu .face{font-size:96px;animation:float 2.4s ease-in-out infinite}
+.menu h2{font:900 40px/1.15 system-ui,sans-serif;margin:10px 0 44px;text-shadow:0 5px 0 #7a1fc2}.menu em{font-style:normal;color:#ffd23f}
+.playwrap{position:relative;animation:beat 1.2s ease-in-out infinite}
+.playwrap i{position:absolute;inset:0;border-radius:50px;border:3px solid #6dffb0;animation:wave 1.8s ease-out infinite;pointer-events:none}.playwrap i+i{animation-delay:.9s}
+#play{position:relative;overflow:hidden;font-size:30px;font-weight:900;letter-spacing:3px;color:#fff;background:linear-gradient(#4be38e,#159a63);border:4px solid #fff;border-radius:50px;padding:18px 52px;box-shadow:0 8px 0 #0b5c3b,0 0 34px #4be38eaa;text-shadow:0 3px 0 #0005}
+#play::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff7;transform:skewX(-20deg);animation:shine 2.2s infinite}
+#play:active{transform:translateY(6px);box-shadow:0 2px 0 #0b5c3b}
+#sparks b{position:absolute;bottom:-20px;border-radius:50%;background:#fff;opacity:.6;animation:rise linear infinite}
+#intro.go{animation:burst .7s forwards;pointer-events:none}
+@keyframes leave{to{opacity:0;transform:scale(1.5);visibility:hidden}}
+@keyframes burst{to{opacity:0;transform:scale(2.2);filter:brightness(3)}}
+@keyframes ring{0%{transform:scale(0);opacity:1}100%{transform:scale(2);opacity:0}}
+@keyframes logoIn{from{transform:scale(0) rotate(-360deg);opacity:0}}
+@keyframes drop{from{transform:translateY(-60px) scale(2);opacity:0}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes beat{50%{transform:scale(1.07)}}
+@keyframes wave{from{opacity:.9}to{transform:scale(1.45,1.9);opacity:0}}
+@keyframes shine{60%,100%{left:120%}}
+@keyframes rise{to{transform:translateY(-105vh)}}
+#guide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b1f22b0;z-index:3}
+.gcard{width:min(300px,86%);background:#fffaf0;color:#17363b;border:4px solid #4be38e;border-radius:22px;padding:18px;text-align:center}
+#gicon{font-size:48px}#gtext{margin:8px 0 14px;line-height:1.45}
+#gok{font-size:16px;background:#1f8a70;color:#fff;border-radius:30px;padding:11px 34px}
+#gskip{background:none;text-decoration:underline;margin-top:6px}
+html,body{overflow:hidden;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0;height:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
+header,nav{position:relative;z-index:5;background:#17363b}nav{touch-action:pan-x;padding-top:2px;overscroll-behavior:contain}main{overflow:hidden}
 </style></head><body>
+<div id="intro"><div id="sparks"></div>
+<div class="scene studio"><div class="ring"></div><div class="ring r2"></div><div class="logo">🎮</div><small>MADE BY</small><h1 aria-label="PANKAJ GAMING STUDIO"></h1><div class="bar"></div></div>
+<div class="scene menu"><div class="face">💆</div><h2>Clear Skin<br>Care <em>ASMR</em></h2><div class="playwrap"><i></i><i></i><button id="play">▶ PLAY</button></div></div></div>
 <header><div class="row"><b id="count">Clear Skin Studio</b><button id="music" style="flex:0 0 auto">🎵 Music: On</button></div>
 <div class="row"><select id="gender" aria-label="Client"><option value="any">Any client</option><option value="m">Male client</option><option value="f">Female client</option></select><select id="part" aria-label="Body part"><option value="any">Any body part</option></select><button id="next">Next client ▶</button></div></header>
-<main><canvas id="c"></canvas><div id="win" role="dialog" aria-label="Skin care complete"><div class="card"><div class="badge">✨</div><h2>Skin Care Complete!</h2><div id="stars"><span>★</span><span>★</span><span>★</span></div><b id="grade"></b><p id="stat"></p><button id="again">Next Client ▶</button><br><button id="keep">Keep cleaning</button></div></div></main>
+<main><canvas id="c"></canvas><div id="win" role="dialog" aria-label="Skin care complete"><div class="card"><div class="badge">✨</div><h2>Skin Care Complete!</h2><div id="stars"><span>★</span><span>★</span><span>★</span></div><b id="grade"></b><p id="stat"></p><button id="again">Next Client ▶</button><br><button id="keep">Keep cleaning</button></div></div><div id="guide"><div class="gcard"><div id="gicon"></div><h3 id="gtitle"></h3><p id="gtext"></p><button id="gok"></button><br><button id="gskip">Skip</button></div></div></main>
 <div id="tip"></div><nav></nav>
 <script>
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],TAU=Math.PI*2;
 const TOOLS={steam:['♨️','Steam','Rub over the skin. Plugs come out faster'],loop:['➰','Loop','Finger holds the handle. Put the ring on a blackhead'],tweezer:['🥢','Tweezers','Touch a plug with the tips to pull it out'],strip:['🩹','Strip','Tap to apply, wait, then swipe up'],suction:['🌀','Suction','Move the nozzle slowly over small blackheads'],mask:['🟢','Mud mask','Paint it on. It loosens and lifts dirt'],blade:['🔪','Blade','Slide the edge under a big bump to shave it off'],cream:['🧴','Cream','After cleaning, rub on the marks to fill them'],view:['🔍','Move','Drag to move. Pinch to zoom anywhere']};
 // name, zoom spot on seated client, pore zones [x,y,rx,ry]
-const PARTS={nose:['Nose',[0,-163],[[200,300,62,45],[200,230,26,60]]],cheek:['Cheek',[-16,-162],[[200,300,105,90]]],forehead:['Forehead',[0,-188],[[200,240,130,60]]],chin:['Chin',[0,-142],[[200,330,95,55]]],scalp:['Scalp',[0,-204],[[200,270,100,120]]],neck:['Neck',[0,-124],[[200,280,62,130]]],chest:['Upper chest',[0,-92],[[200,250,110,75]]],back:['Back',[0,-85],[[130,260,55,120],[270,260,55,120]]],shoulder:['Shoulder',[-40,-103],[[200,260,85,90]]],arm:['Arm',[-48,-62],[[200,270,55,160]]],hand:['Back of hand',[-30,-24],[[200,340,70,60]]],leg:['Leg',[-22,42],[[200,280,55,170]]],foot:['Heel',[-24,92],[[200,330,80,80]]]};
+const PARTS={nose:['Nose',[0,-163],[[200,300,62,45],[200,230,26,60],[116,218,42,48],[284,218,42,48]]],cheek:['Cheek',[-16,-162],[[200,300,105,90]]],forehead:['Forehead',[0,-188],[[200,240,130,60]]],chin:['Chin',[0,-142],[[200,330,95,55]]],scalp:['Scalp',[0,-204],[[200,270,100,120]]],neck:['Neck',[0,-124],[[200,280,62,130]]],chest:['Upper chest',[0,-92],[[200,250,110,75]]],back:['Back',[0,-85],[[130,260,55,120],[270,260,55,120]]],shoulder:['Shoulder',[-40,-103],[[200,260,85,90]]],arm:['Arm',[-48,-62],[[200,270,55,160]]],hand:['Back of hand',[-30,-24],[[200,340,70,60]]],leg:['Leg',[-22,42],[[200,280,55,170]]],foot:['Heel',[-24,92],[[200,330,80,80]]]};
 for(const k in PARTS)$('part').add(new Option(PARTS[k][0],k));
 const SKIN=[[242,200,170],[222,168,128],[190,133,96],[143,95,68]];
 const col=(c,d=0,a=1)=>`rgba(${c.map(v=>Math.max(0,Math.min(255,v+d)))},${a})`;
 let S,skin,tool='loop',phase='enter',T=0,W=0,H=0,Z=1,PX=0,PY=0,fit=1,ox=0,oy=0,down=null,strip=null,fly=[],mud=[],pts=new Map(),pinch=null,ac,old=null,N=0;
 function newClient(){const gs=$('gender').value,ps=$('part').value,gender=gs==='any'?pick(['m','f']):gs,part=ps==='any'?pick(Object.keys(PARTS).filter(k=>!S||k!==S.part)):ps;
  const zones=PARTS[part][2],p=[],cy=[];const need=['back','chin','cheek','shoulder','forehead','foot'].includes(part)&&Math.random()<.75;
- const inside=()=>{const z=pick(zones);let x,y;do{x=R(-1,1);y=R(-1,1)}while(x*x+y*y>1);return[z[0]+x*z[2],z[1]+y*z[3]]};
+ const inside=()=>{let z,u=Math.random()*zones.reduce((a,q)=>a+q[2]*q[3],0);for(z of zones)if((u-=z[2]*z[3])<=0)break;let x,y;do{x=R(-1,1);y=R(-1,1)}while(x*x+y*y>1);return[z[0]+x*z[2],z[1]+y*z[3]]};
  if(need)for(let i=0;cy.length<4&&i<300;i++){const[x,y]=inside();if(cy.every(c=>Math.hypot(c.x-x,c.y-y)>40))cy.push({x,y,open:0})}
- for(let i=0;p.length<130&&i<5000;i++){const[x,y]=inside(),r=R(1.3,3.3);if(!(part==='nose'&&y>322&&Math.abs(Math.abs(x-200)-30)<20)&&p.every(q=>Math.hypot(q.x-x,q.y-y)>7)&&cy.every(c=>Math.hypot(c.x-x,c.y-y)>15))p.push({x,y,r,p:0,o:0,h:1,w:Math.random()<.25})}
+ for(let i=0;p.length<320&&i<30000;i++){const[x,y]=inside(),r=R(1.2,2.8);if(!(part==='nose'&&y>322&&Math.abs(Math.abs(x-200)-30)<20)&&p.every(q=>Math.hypot(q.x-x,q.y-y)>5.5)&&cy.every(c=>Math.hypot(c.x-x,c.y-y)>15))p.push({x,y,r,p:0,o:0,h:1,w:Math.random()<.25})}
  for(const c of cy)p.push({x:c.x,y:c.y,r:5,p:0,o:0,h:1,w:1,cyst:c});
  return{gender,part,p,steam:0,calm:0,tone:pick(SKIN),hair:pick(['#1d1412','#3a241a','#5a3a22','#141414']),shirt:pick(['#4a7bb7','#b3566b','#4f8a67','#8a6bbe','#c9873f']),done:0}}
 /* ---------- close-up skin ---------- */
@@ -85,7 +128,7 @@ function makeSkin(){const c=document.createElement('canvas');c.width=800;c.heigh
 function resize(){const d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;fit=Math.max(W/340,H/480);ox=W/2-200*fit;oy=H/2-285*fit}
 const HAND=['loop','tweezer','suction','blade'],DX=55,DY=95;
 function world(e){const r=cv.getBoundingClientRect(),rx=e.clientX-r.left,ry=e.clientY-r.top,h=HAND.includes(tool),sx=rx-(h?DX:0),sy=ry-(h?DY:0);return{rx,ry,sx,sy,x:(sx-PX-ox)/(fit*Z),y:(sy-PY-oy)/(fit*Z)}}
-function home(){Z=1;PX=PY=0;if(S.part==='nose')zoomAt(200,290,1.15);else{const z=PARTS[S.part][2];zoomAt(z.reduce((a,q)=>a+q[0],0)/z.length,z[0][1],1)}}
+function home(){Z=1;PX=PY=0;if(S.part==='nose')zoomAt(200,275,1.05);else{const z=PARTS[S.part][2];zoomAt(z.reduce((a,q)=>a+q[0],0)/z.length,z[0][1],1)}}
 function zoomAt(x,y,z){Z=z;PX=W/2-ox-x*fit*z;PY=H/2-oy-y*fit*z}
 let noiseBuf,hum=null;
 function audio(){try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return ac}catch(e){return null}}
@@ -107,11 +150,11 @@ cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const w=world(e);pts.set(e.
  if(pts.size>1&&pinch){const[a,b]=[...pts.values()],d=Math.hypot(a.rx-b.rx,a.ry-b.ry),mx=(a.rx+b.rx)/2,my=(a.ry+b.ry)/2,z=Math.max(.8,Math.min(5,Z*d/(pinch.d||1))),k=z/Z;PX=mx-ox-(pinch.mx-ox-PX)*k;PY=my-oy-(pinch.my-oy-PY)*k;Z=z;pinch={d,mx,my};return}
  if(!down)return;
  if(tool==='view'){PX+=w.sx-down.px;PY+=w.sy-down.py}
- if(tool==='blade')for(const c of S.p)if(c.cyst&&!c.cyst.open&&near(c,w,13)){c.cyst.open=1;out(c)}
+ if(tool==='blade')for(const c of S.p)if(c.cyst&&!c.cyst.open&&(()=>{const dx=w.x-down.x,dy=w.y-down.y,u=Math.max(0,Math.min(1,((c.x-down.x)*dx+(c.y-down.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(c.x-down.x-u*dx,c.y-down.y-u*dy)<13})()){c.cyst.open=1;out(c)}
  if(tool==='mask'&&mud.length<500&&!mud.some(m=>near(m,w,9)))mud.push({x:w.x,y:w.y,a:0});
  if(tool==='strip'&&strip&&strip.dry>=1){strip.peel=Math.max(strip.peel,Math.min(1,(down.start-w.sy)/130));if(strip.peel>=1){SFX.strip();for(const q of S.p)if(Math.abs(q.x-strip.x)<75&&Math.abs(q.y-strip.y)<40&&Math.random()<.75)out(q);strip=null;down=null;return}}
  Object.assign(down,{x:w.x,y:w.y,sx:w.sx,sy:w.sy,px:w.sx,py:w.sy})};
-cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);down=null;if(pts.size<2)pinch=null;if(strip&&strip.peel<1)strip.peel=0};
+cv.onpointerup=cv.onpointercancel=e=>{if(demo===tool&&pts.has(e.pointerId)&&(tool!=='strip'||!strip))demo=null;pts.delete(e.pointerId);down=null;if(pts.size<2)pinch=null;if(strip&&strip.peel<1)strip.peel=0};
 function work(dt){if(down){
  if(tool==='steam')S.steam=Math.min(1,S.steam+dt*.4);
  if(tool==='tweezer'){let best,bd=11/Math.sqrt(Z);for(const q of S.p){const d=Math.hypot(q.x-down.x,q.y-down.y);if(!q.o&&!q.cyst&&d<bd){bd=d;best=q}}if(best){best.p+=dt*6;if(best.p>=1){out(best);SFX.tweezer()}}}
@@ -186,16 +229,52 @@ function showWin(){const total=S.p.length,left=S.p.filter(q=>!q.o).length,marks=
  $('keep').hidden=!miss;
  for(let i=0;i<(miss?0:50);i++){const c=document.createElement('i');c.style.cssText=`left:${R(0,100)}%;background:${pick(['#ffb347','#ff6b81','#4fd1c5','#9f7aea','#fff'])};animation-delay:${R(0,.8)}s`;$('win').append(c);setTimeout(()=>c.remove(),3600)}
  if(miss)SFX.pop();down=null;stopHum();$('win').style.display='flex'}
-function begin(){stopHum();S=newClient();skin=makeSkin();phase='enter';T=0;strip=down=null;fly=[];mud=[];pts.clear();pinch=null;$('win').style.display='none'}
+const seen=k=>{try{return localStorage.getItem('csc_'+k)==='1'}catch(e){return false}},mark=k=>{try{localStorage.setItem('csc_'+k,'1')}catch(e){}};
+let cards=null,ci=0,demo=null,after=null,did={};
+const MAIN=[['👆','Welcome!','Your finger holds the handle. The working tip stays ahead of it, so you can always see it.'],['➰','Remove blackheads','Hold the ring of the Loop on a blackhead until it pops out. Watch the hand show you.'],['🧰','More tools','Swipe the tool bar for Tweezers, Strip, Suction, Mud mask and more. Pinch with two fingers to zoom.'],['🧴','Finish with Cream','When all plugs are out, rub Cream on the marks. A fully clean client earns 3 stars.']];
+const BLADE=[['🔪','Big pimple! Use the Blade','Put the blade edge just under the bump and slide across. The bump comes off without cutting the skin.']];
+function openGuide(list,then){cards=list;ci=0;after=then;down=null;stopHum();card()}
+function card(){const c=cards[ci];$('gicon').textContent=c[0];$('gtitle').textContent=c[1];$('gtext').textContent=c[2];$('gok').textContent=ci<cards.length-1?'Next':'Show me';$('gskip').hidden=cards.length<2;$('guide').style.display='flex'}
+function closeGuide(run){$('guide').style.display='none';cards=null;if(run&&after)after();after=null}
+$('gok').onclick=()=>{if(++ci<cards.length)card();else closeGuide(1)};
+$('gskip').onclick=()=>closeGuide(0);
+const HELP={steam:['Rub the Steam over the skin in small circles. It softens plugs so they come out faster.','Rub in circles'],
+loop:['Put the ring on a blackhead and hold still until it pops out.','Hold the ring here'],
+tweezer:['Touch a plug with the two tips and wait a moment. It gets pulled out.','Touch a plug'],
+strip:['1. Tap the skin to apply the strip.  2. Wait while it dries.  3. Swipe up to peel it off.','Tap to apply'],
+suction:['Move the round nozzle slowly over small blackheads to suck them out.','Move slowly'],
+mask:['Paint the mud over blackheads and wait a few seconds. It lifts them out.','Paint over the dots'],
+blade:['Put the blade edge just under a big bump and slide across. The bump comes off without cutting the skin.','Slide under the bump'],
+cream:['After cleaning, rub Cream on every mark until the skin is smooth.','Rub on the marks'],
+view:['Drag with one finger to move. Pinch with two fingers to zoom in or out.','Drag to move']};
+function guide(){if($('intro')||phase!=='work'||cards||S.done||$('win').style.display==='flex')return;
+ if(!seen('main')&&!did.main){did.main=1;openGuide(MAIN,()=>{setTool('loop');demo='loop'});mark('main');mark('t_loop');did.loop=1;return}
+ if(!seen('t_blade')&&!did.blade&&S.p.some(q=>q.cyst&&!q.o))setTool('blade');
+ const t=tool;if(seen('t_'+t)||did[t])return;did[t]=1;mark('t_'+t);demo=null;
+ openGuide([[TOOLS[t][0],'How to use '+TOOLS[t][1],HELP[t][0]]],()=>{demo=t})}
+function drawDemo(){if(!demo||cards||down||phase!=='work')return;if(tool!==demo){demo=null;return}
+ const t=demo,list=S.p.filter(q=>t==='blade'?q.cyst&&!q.o:t==='cream'?q.o&&q.h>0:!q.o&&!q.cyst);
+ if(!list.length)return;
+ const cx=list.reduce((a,q)=>a+q.x,0)/list.length,cy=list.reduce((a,q)=>a+q.y,0)/list.length,q=list.reduce((a,b)=>Math.hypot(b.x-cx,b.y-cy)<Math.hypot(a.x-cx,a.y-cy)?b:a);
+ let sx=PX+ox+q.x*fit*Z,sy=PY+oy+q.y*fit*Z,msg=HELP[t][1];
+ if(['steam','mask','cream','suction'].includes(t)){sx+=Math.cos(T*3)*24;sy+=Math.sin(T*3)*18}
+ if(t==='blade'||t==='view')sx+=Math.sin(T*3)*28;
+ if(t==='strip'&&strip){sx=PX+ox+strip.x*fit*Z;sy=PY+oy+strip.y*fit*Z;if(strip.dry<1)msg='Wait, it is drying';else{msg='Swipe up';sy+=40-(T%1)*110}}
+ const h=HAND.includes(t);
+ if(h){down={sx,sy};held();down=null}else if(['steam','mask','cream'].includes(t))dot(sx,sy,26,20,{steam:'#ffffffaa',mask:'#5f7f55cc',cream:'#fffdf5dd'}[t]);
+ g.textAlign='center';g.font='44px system-ui';g.fillStyle='#000';g.fillText('👆',sx+(h?DX:0),sy+(h?DY:12)+34+(t==='tweezer'||t==='strip'&&!strip?Math.sin(T*7)*6:0));
+ g.font='bold 14px system-ui';const w=g.measureText(msg).width+28,tx=Math.max(w/2+8,Math.min(W-w/2-8,sx)),ty=Math.max(24,sy-42);
+ g.fillStyle='#17363b';g.beginPath();g.roundRect(tx-w/2,ty-19,w,28,14);g.fill();g.fillStyle='#fff';g.fillText(msg,tx,ty)}
+function begin(){demo=null;if(cards)closeGuide(0);stopHum();S=newClient();skin=makeSkin();phase='enter';T=0;strip=down=null;fly=[];mud=[];pts.clear();pinch=null;$('win').style.display='none'}
 function next(){if(phase==='work'){old=S;begin();phase='leave';N++}}
 let last=0;
-function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;const d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;if($('intro')){T=0;}const d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
  if(phase==='leave'){const stand=Math.min(1,T/.6),go=Math.max(0,(T-.6)/1.4);scene(stand,old,go*.8);if(go>=1){phase='enter';T=0}}
  else if(phase==='enter'){const a=Math.min(1,T/1.6),sit=Math.max(0,Math.min(1,(T-1.6)/.6));scene(1-sit,S,-.8*(1-a));if(T>2.5){phase='zoom';T=0}}
  else if(phase==='zoom'){const a=ease(Math.min(1,T/1.3)),k=Math.min(W/240,H/430),x=W/2,y=H*.78-98*k,[sx,sy]=PARTS[S.part][1],z=1+a*6,cx=x+sx*k,cy=y+sy*k;
   g.save();g.translate(cx+(W/2-cx)*a,cy+(H/2-cy)*a);g.scale(z,z);g.translate(-cx,-cy);scene(0,S,0);g.restore();
   if(T>.9){home();g.save();g.globalAlpha=Math.min(1,(T-.9)/.5);close();g.restore()}if(T>1.45){phase='work';T=0;S.t0=Date.now()}}
- else{if($('win').style.display!=='flex')work(dt);g.fillStyle='#8fa9a6';g.fillRect(0,0,W,H);g.save();close();g.restore();held()}
+ else{if($('win').style.display!=='flex'&&!cards)work(dt);g.fillStyle='#8fa9a6';g.fillRect(0,0,W,H);g.save();close();g.restore();held();drawDemo();guide()}
  humming();
  for(const f of fly){f.x+=f.vx;f.y+=f.vy;f.vy+=.12;f.life-=dt*1.4}fly=fly.filter(f=>f.life>0);
  const left=S.p.filter(q=>!q.o).length,cyst=S.p.some(q=>q.cyst&&!q.o),b=document.querySelector('[data-t=blade]');
@@ -204,11 +283,17 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;const d=M
  $('tip').textContent=phase!=='work'?(phase==='leave'?'Thank you! See you again':phase==='enter'?'Next client is taking a seat…':'Zooming in…'):S.done?'Beautiful work!':!left?'Now use the Cream on every mark':cyst&&tool!=='blade'&&left<=8?'Big bumps left: shave them off with the Blade':TOOLS[tool][2];
  requestAnimationFrame(frame)}
 function setTool(t){tool=t;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.dataset.t===t)}
-for(const k in TOOLS){const b=document.createElement('button');b.dataset.t=k;b.innerHTML=TOOLS[k][0]+'<br>'+TOOLS[k][1];b.onclick=()=>setTool(k);document.querySelector('nav').append(b)}
+for(const k in TOOLS){const b=document.createElement('button');b.dataset.t=k;b.innerHTML=TOOLS[k][0]+'<br>'+TOOLS[k][1];b.onclick=()=>{if(tool===k){try{localStorage.removeItem('csc_t_'+k)}catch(e){}delete did[k]}setTool(k)};document.querySelector('nav').append(b)}
 $('again').onclick=next;
 $('next').onclick=()=>{if(phase==='work'&&$('win').style.display!=='flex')showWin();else next()};
 $('keep').onclick=()=>{$('win').style.display='none'};
-function start(d){$('gender').value=d?.g||'any';$('part').value=d?.p||'any';N=d?.n||0;new ResizeObserver(resize).observe(cv);resize();begin();setTool('loop');requestAnimationFrame(frame)}
+function introSetup(){const h=document.querySelector('.studio h1');let n=0;
+ for(const line of['PANKAJ','GAMING STUDIO']){const row=document.createElement('div');row.setAttribute('aria-hidden','true');
+  for(const ch of line){const e=document.createElement('span');e.textContent=ch===' '?'\u00a0':ch;e.style.cssText=`animation-delay:${.8+n*.07}s;color:hsl(${30-n*9},100%,68%)`;row.append(e);n++}h.append(row)}
+ for(let i=0;i<30;i++){const e=document.createElement('b'),z=R(3,8);e.style.cssText=`left:${R(0,100)}%;width:${z}px;height:${z}px;animation-duration:${R(4,9)}s;animation-delay:${-R(0,9)}s`;$('sparks').append(e)}
+ $('play').onclick=()=>{$('play').disabled=true;audio();SFX.done();navigator.vibrate&&navigator.vibrate(30);$('intro').classList.add('go');setTimeout(()=>$('intro').remove(),700)}}
+addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0);for(const e of[document.documentElement,document.body])e.scrollTop=0},true);
+function start(d){introSetup();$('gender').value=d?.g||'any';$('part').value=d?.p||'any';N=d?.n||0;new ResizeObserver(resize).observe(cv);resize();begin();setTool('loop');requestAnimationFrame(frame)}
 window.claude?.hot?.snapshot(()=>({g:$('gender').value,p:$('part').value,n:N}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script></body></html>
