@@ -26,6 +26,7 @@ jobs:
       - name: Add icon
         run: |
           if [ ! -f icon.png ]; then exit 0; fi
+          command -v convert || { sudo apt-get update && sudo apt-get install -y imagemagick; }
           RES=app/android/app/src/main/res
           for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
             IFS=: read n s f <<< "$d"
