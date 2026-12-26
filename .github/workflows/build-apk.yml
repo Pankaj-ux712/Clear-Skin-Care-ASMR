@@ -3,6 +3,8 @@ on:
   push:
     paths: [index.html, icon.png]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -45,3 +47,7 @@ jobs:
         with:
           name: ClearSkinCare-APK
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Direct download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ github.run_number }}" app/android/app/build/outputs/apk/debug/app-debug.apk --title "APK ${{ github.run_number }}" --notes "Phone me install karo"
