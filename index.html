@@ -155,12 +155,12 @@ cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const w=world(e);pts.set(e.
  if(tool==='strip'&&strip&&strip.dry>=1){strip.peel=Math.max(strip.peel,Math.min(1,(down.start-w.sy)/130));if(strip.peel>=1){SFX.strip();for(const q of S.p)if(Math.abs(q.x-strip.x)<75&&Math.abs(q.y-strip.y)<40&&Math.random()<.75)out(q);strip=null;down=null;return}}
  Object.assign(down,{x:w.x,y:w.y,sx:w.sx,sy:w.sy,px:w.sx,py:w.sy})};
 cv.onpointerup=cv.onpointercancel=e=>{if(demo===tool&&pts.has(e.pointerId)&&(tool!=='strip'||!strip))demo=null;pts.delete(e.pointerId);down=null;if(pts.size<2)pinch=null;if(strip&&strip.peel<1)strip.peel=0};
-function work(dt){if(down){
+function work(dt){if(!S.done)S.sec=(S.sec||0)+dt;if(down){
  if(tool==='steam')S.steam=Math.min(1,S.steam+dt*.4);
  if(tool==='tweezer'){let best,bd=11/Math.sqrt(Z);for(const q of S.p){const d=Math.hypot(q.x-down.x,q.y-down.y);if(!q.o&&!q.cyst&&d<bd){bd=d;best=q}}if(best){best.p+=dt*6;if(best.p>=1){out(best);SFX.tweezer()}}}
  if(tool==='loop'){let best,bd=13/Math.sqrt(Z);for(const q of S.p){const d=Math.hypot(q.x-down.x,q.y-down.y);if(!q.o&&d<bd&&!q.cyst){bd=d;best=q}}if(best){best.p+=dt*(1.4+S.steam*2);if(best.p>=1)out(best)}}
  if(tool==='suction')for(const q of S.p)if(!q.o&&!q.cyst&&near(q,down,20)){q.p+=dt*(q.r<2.5?2.5:.8)*(1+S.steam);if(q.p>=1)out(q)}
- if(tool==='cream')for(const q of S.p)if(q.o&&q.h>0&&near(q,down,26))q.h=Math.max(0,q.h-dt*2.2)}
+ if(tool==='cream')for(const q of S.p)if(q.o&&q.h>0&&near(q,down,26)){q.h-=dt*3;if(q.h<.45)q.h=0}}
  for(const m of mud){m.a+=dt;if(m.a>3)for(const q of S.p)if(!q.o&&!q.cyst&&near(q,m,8)&&Math.random()<.4)out(q)}
  mud=mud.filter(m=>m.a<=3);
  if(strip)strip.dry=Math.min(1,strip.dry+dt/2.5);
@@ -175,6 +175,7 @@ function close(){g.translate(PX+ox,PY+oy);g.scale(fit*Z,fit*Z);g.drawImage(skin,
     else{dot(q.x,q.y+.6,q.r+1,q.r+1,col(S.tone,28,.7));dot(q.x,q.y,q.r,q.r*.9,q.w?'#e8d9a8':'#35211a')}
     if(q.p>0){seg('#eadba6',q.r*1.4,q.x,q.y,q.x+q.p*2,q.y-q.p*9);dot(q.x+q.p*2,q.y-q.p*9,q.r*.8,q.r*.8,q.w?'#d9c480':'#5a3a1e')}}
   else if(q.h>0){g.globalAlpha=q.h;dot(q.x,q.y,q.r*2.4,q.r*2.2,'#c8443c55');dot(q.x,q.y,q.r*.8,q.r*.75,col(S.tone,-85));g.globalAlpha=1}}
+ if(!S.done&&S.p.every(q=>q.o))for(const q of S.p)if(q.h>0){g.strokeStyle=`rgba(255,255,255,${.5+.4*Math.sin(T*6)})`;g.lineWidth=1;g.beginPath();g.arc(q.x,q.y,q.r+3,0,TAU);g.stroke()}
  for(const m of mud){g.globalAlpha=.75;dot(m.x,m.y,11,10,m.a>2?'#8d9a72':'#5f7f55');g.globalAlpha=1}
  if(S.steam>0&&!S.done)dot(200,285,150,150,`rgba(255,255,255,${S.steam*.09})`);
  if(strip){const l=strip.peel*50;g.fillStyle=strip.dry<1?'#ffffffaa':'#fffaf0ee';g.beginPath();g.roundRect(strip.x-75,strip.y-40-l,150,80*(1-strip.peel*.8),24);g.fill();g.fillStyle='#17363b';g.font='bold 12px system-ui';g.textAlign='center';g.fillText(strip.dry<1?'Drying…':'Swipe up ⬆',strip.x,strip.y-l)}
@@ -221,11 +222,11 @@ addEventListener('pointerdown',()=>{if(musicOn)audio()});
 function setMusic(on){musicOn=on;$('music').textContent='🎵 Music: '+(on?'On':'Off');if(bus){bus.disconnect();bus=null}if(on)audio()}
 $('music').onclick=()=>setMusic(!musicOn);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopHum();down=null}});
-function showWin(){const total=S.p.length,left=S.p.filter(q=>!q.o).length,marks=S.p.filter(q=>q.o&&q.h>0).length,miss=(left+marks*.5)/total,n=!miss?3:miss<=.15?2:1,clean=Math.floor(100*(1-miss));
+function showWin(){const total=S.p.length,left=S.p.filter(q=>!q.o).length,marks=S.p.filter(q=>q.o&&q.h>0).length,miss=(left+marks*.5)/total,sec=Math.round(S.sec||0),n=miss?1:sec<=180?3:sec<=300?2:1,time=`${Math.floor(sec/60)}m ${sec%60}s`;
  [...$('stars').children].forEach((e,i)=>e.className=i<n?'on':'');
- document.querySelector('#win h2').textContent=miss?'Skin Care Finished':'Skin Care Complete!';
- $('grade').textContent=['Needs More Care','Almost Perfect!','Perfect Clean!'][n-1];
- $('stat').textContent=miss?`${clean}% clean · Missed: ${[left&&left+' blackheads',marks&&marks+' marks'].filter(Boolean).join(', ')}`:'100% clean · Nothing missed';
+ document.querySelector('#win h2').textContent=miss?'Not Finished Yet':'Skin Care Complete!';
+ $('grade').textContent=miss?'Keep going!':['Good Job!','Great Speed!','Super Fast!'][n-1];
+ $('stat').textContent=miss?`Left: ${[left&&left+' blackheads',marks&&marks+' marks'].filter(Boolean).join(', ')}`:`100% clean · Time ${time}${n<3?' · Under 3 min for 3 stars':''}`;
  $('keep').hidden=!miss;
  for(let i=0;i<(miss?0:50);i++){const c=document.createElement('i');c.style.cssText=`left:${R(0,100)}%;background:${pick(['#ffb347','#ff6b81','#4fd1c5','#9f7aea','#fff'])};animation-delay:${R(0,.8)}s`;$('win').append(c);setTimeout(()=>c.remove(),3600)}
  if(miss)SFX.pop();down=null;stopHum();$('win').style.display='flex'}
@@ -279,7 +280,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;if($('int
  for(const f of fly){f.x+=f.vx;f.y+=f.vy;f.vy+=.12;f.life-=dt*1.4}fly=fly.filter(f=>f.life>0);
  const left=S.p.filter(q=>!q.o).length,cyst=S.p.some(q=>q.cyst&&!q.o),b=document.querySelector('[data-t=blade]');
  b.hidden=!cyst;if(!cyst&&tool==='blade')setTool('loop');
- $('count').textContent=`Client ${N+1} · ${S.gender==='m'?'Male':'Female'} · ${PARTS[S.part][0]} · ${left} left`;
+ $('count').textContent=`Client ${N+1} · ${S.gender==='m'?'Male':'Female'} · ${PARTS[S.part][0]} · ${left?left+' left':S.p.filter(q=>q.h>0).length+' marks'}`;
  $('tip').textContent=phase!=='work'?(phase==='leave'?'Thank you! See you again':phase==='enter'?'Next client is taking a seat…':'Zooming in…'):S.done?'Beautiful work!':!left?'Now use the Cream on every mark':cyst&&tool!=='blade'&&left<=8?'Big bumps left: shave them off with the Blade':TOOLS[tool][2];
  requestAnimationFrame(frame)}
 function setTool(t){tool=t;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.dataset.t===t)}
